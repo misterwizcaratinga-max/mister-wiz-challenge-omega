@@ -1,0 +1,277 @@
+{
+ "name": "Mister Wiz Challenge - Omega Fitness",
+ "nodes": [
+  {
+   "parameters": {
+    "path": "omega-challenge",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "w1",
+   "name": "Abrir jogo (GET)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "omega-challenge-get"
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "s1",
+       "name": "site",
+       "value": "https://SEU-SITE.netlify.app",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "w5",
+   "name": "Configuração",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "url": "={{ $json.site.replace(/\\/+$/, '') }}/index.html",
+    "options": {
+     "response": {
+      "response": {
+       "responseFormat": "text",
+       "outputPropertyName": "data"
+      }
+     }
+    }
+   },
+   "id": "w6",
+   "name": "Buscar o jogo",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Prepara o jogo para ser servido pelo link do n8n\nconst site = String($('Configuração').first().json.site).replace(/\\/+$/, '');\nconst req = $('Abrir jogo (GET)').first().json;\nconst h = req.headers || {};\nconst host = h['x-forwarded-host'] || h.host;\nconst proto = String(h['x-forwarded-proto'] || 'https').split(',')[0];\nconst modo = String((req.query && req.query.modo) || '').replace(/[^a-z]/gi, '');\nlet html = String($input.first().json.data);\nhtml = html\n  .replace('<head>', `<head><base href=\"${site}/\">`)   // áudios vêm da hospedagem\n  .replace(\"WEBHOOK: ''\", `WEBHOOK: '${proto}://${host}/webhook/omega-challenge-resultado'`)\n  .replace(\"MODO_PADRAO: ''\", `MODO_PADRAO: '${modo}'`);\nreturn [{ json: { html } }];"
+   },
+   "id": "w7",
+   "name": "Preparar jogo",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.html }}",
+    "options": {
+     "responseCode": 200,
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   },
+   "id": "w2",
+   "name": "Enviar o jogo (HTML)",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    880,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "omega-challenge-resultado",
+    "options": {
+     "allowedOrigins": "*"
+    }
+   },
+   "id": "w3",
+   "name": "Receber resultado (POST)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    260
+   ],
+   "webhookId": "omega-challenge-resultado-post"
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "adata",
+       "name": "data",
+       "value": "={{ $json.body.data }}",
+       "type": "string"
+      },
+      {
+       "id": "anome",
+       "name": "nome",
+       "value": "={{ $json.body.nome }}",
+       "type": "string"
+      },
+      {
+       "id": "awhatsapp",
+       "name": "whatsapp",
+       "value": "={{ $json.body.whatsapp }}",
+       "type": "string"
+      },
+      {
+       "id": "amodo",
+       "name": "modo",
+       "value": "={{ $json.body.modo }}",
+       "type": "string"
+      },
+      {
+       "id": "apontos",
+       "name": "pontos",
+       "value": "={{ $json.body.pontos }}",
+       "type": "string"
+      },
+      {
+       "id": "aacertos",
+       "name": "acertos",
+       "value": "={{ $json.body.acertos }}",
+       "type": "string"
+      },
+      {
+       "id": "aganhou",
+       "name": "ganhou",
+       "value": "={{ $json.body.ganhou }}",
+       "type": "string"
+      },
+      {
+       "id": "avoucher",
+       "name": "voucher",
+       "value": "={{ $json.body.voucher }}",
+       "type": "string"
+      },
+      {
+       "id": "amaior_sequencia",
+       "name": "maior_sequencia",
+       "value": "={{ $json.body.maior_sequencia }}",
+       "type": "string"
+      },
+      {
+       "id": "aduracao_seg",
+       "name": "duracao_seg",
+       "value": "={{ $json.body.duracao_seg }}",
+       "type": "string"
+      },
+      {
+       "id": "aerros",
+       "name": "erros",
+       "value": "={{ $json.body.erros }}",
+       "type": "string"
+      },
+      {
+       "id": "aid",
+       "name": "id",
+       "value": "={{ $json.body.id }}",
+       "type": "string"
+      },
+      {
+       "id": "aorigem",
+       "name": "origem",
+       "value": "={{ $json.body.origem }}",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "w4",
+   "name": "Organizar dados",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    220,
+    260
+   ]
+  }
+ ],
+ "connections": {
+  "Abrir jogo (GET)": {
+   "main": [
+    [
+     {
+      "node": "Configuração",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Configuração": {
+   "main": [
+    [
+     {
+      "node": "Buscar o jogo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar o jogo": {
+   "main": [
+    [
+     {
+      "node": "Preparar jogo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Preparar jogo": {
+   "main": [
+    [
+     {
+      "node": "Enviar o jogo (HTML)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Receber resultado (POST)": {
+   "main": [
+    [
+     {
+      "node": "Organizar dados",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {}
+}

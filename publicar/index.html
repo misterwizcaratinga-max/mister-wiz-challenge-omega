@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mister Wiz Challenge · Ômega Fitness</title>
+<meta name="description" content="Desafio de inglês da Mister Wiz na Academia Ômega Fitness. Modos Clássico e Desafiador, 3 níveis, 20 exercícios e prêmio no final.">
+<meta name="theme-color" content="#05070c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@500;600;700;800&family=Chakra+Petch:wght@600;700&display=swap">
+<style>
+/* Visual: academia à noite — fundo preto, piso de borracha em grade, azul royal do logo Ômega + azul neon.
+   Ciano só para acerto / progresso / sequência; vermelho só para erro e fim do cronômetro.
+   Mister Wiz entra só com o branco. Celular primeiro; no computador (>=1000px) ganha painéis laterais. */
+:root{
+  --bg0:#020306; --bg1:#05070c; --bg2:#0a0f1c;
+  --blue:#1f3bff; --blue-hi:#4566ff; --blue-lo:#0b1fb5; --neon:#36d6ff; --neon-lo:#0b9fce;
+  --white:#ffffff; --text:#e9f0ff; --muted:#93a4c4; --dim:#5d6b86; --line:rgba(110,140,255,.2);
+  --card:#0d1322; --card-2:#131b2e; --card-bor:#26324e; --card-sh:#04060c;
+  --bad:#ff4d6d; --bad-ink:#ffb3c0;
+  --r:6px; --r-lg:10px;
+  --f-title:'Bebas Neue','Arial Narrow',Impact,sans-serif; --f-body:'Barlow',system-ui,sans-serif; --f-hud:'Chakra Petch','Arial Narrow',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{margin:0;color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.45;background-color:var(--bg1);
+  background-image:
+    radial-gradient(ellipse 70% 32% at 50% -6%, rgba(31,59,255,.35), transparent 70%),
+    linear-gradient(rgba(110,140,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110,140,255,.05) 1px, transparent 1px),
+    linear-gradient(180deg,var(--bg2),var(--bg1) 45%,var(--bg0));
+  background-size:auto, 44px 44px, 44px 44px, auto;
+  background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,.bp:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+#app{max-width:1180px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+
+/* ---------- Peças comuns ---------- */
+.panel{position:relative;background:linear-gradient(180deg,#0c1220,#080c16);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:var(--r-lg);box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.ribbon{display:inline-block;background:var(--blue);color:#fff;font-family:var(--f-hud);font-weight:700;letter-spacing:.2em;padding:5px 16px 4px;font-size:13px;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.orn{display:flex;align-items:center;gap:10px;color:var(--neon);font-family:var(--f-hud);font-weight:700;letter-spacing:.18em;font-size:13px;text-transform:uppercase;justify-content:center;margin:0}
+.orn::before,.orn::after{content:"";height:1px;flex:1;max-width:60px;background:currentColor;opacity:.6}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:0;padding:16px 18px;
+  font-family:var(--f-title);font-weight:400;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(180deg,var(--blue-hi),var(--blue) 55%,var(--blue-lo));clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
+  box-shadow:0 0 24px rgba(31,59,255,.45);transition:transform .08s, filter .15s;text-decoration:none}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:active:not(:disabled){transform:translateY(2px)}
+.btn:disabled{filter:grayscale(.85) brightness(.55);cursor:default}
+.btn.light{background:linear-gradient(180deg,#7be6ff,var(--neon));color:#021018}
+.btn.ghost{background:transparent;clip-path:none;border:1px solid var(--line);border-radius:var(--r);color:var(--muted);box-shadow:none;font-family:var(--f-body);font-weight:600;font-size:15px;letter-spacing:0;padding:12px;text-transform:none}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);border:1px solid var(--line);background:rgba(31,59,255,.08);color:var(--white);flex:none}
+.iconbtn svg{width:21px;height:21px}
+
+/* ---------- Home ---------- */
+.home{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:520px;width:100%;margin:0 auto;padding-top:2px}
+.brand{text-align:center;display:flex;flex-direction:column;align-items:center}
+.brand .logo{width:150px;height:150px;object-fit:contain;margin:-6px 0 -10px;mix-blend-mode:lighten}
+.brand .mw{font-family:var(--f-hud);font-weight:700;letter-spacing:.34em;font-size:14px;color:var(--white);padding-left:.34em}
+.brand h1{margin:0 0 8px;font-family:var(--f-title);font-weight:400;font-size:clamp(58px,17vw,88px);line-height:.9;letter-spacing:.04em;color:var(--white);text-shadow:0 0 22px rgba(54,214,255,.35)}
+.brand .sub{font-family:var(--f-body);font-weight:600;color:var(--muted);font-size:15px;margin-top:10px}
+.brand .sub a{color:var(--neon);text-decoration:none}
+.modes{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 8px;text-align:center;background:rgba(255,255,255,.03);color:var(--muted)}
+.mode svg{width:36px;height:36px;color:var(--white)}
+.mode b{display:block;font-family:var(--f-title);font-weight:400;font-size:25px;letter-spacing:.08em;color:var(--white);line-height:1}
+.mode span{font-size:13px;line-height:1.25}
+.mode[aria-pressed="true"]{border-color:var(--neon);background:linear-gradient(180deg,rgba(31,59,255,.45),rgba(11,31,181,.35));color:#dfe8ff;box-shadow:0 0 0 2px rgba(54,214,255,.25),0 0 22px rgba(31,59,255,.4)}
+.mode[aria-pressed="true"] svg{color:var(--neon)}
+.levels{width:100%;padding:16px 16px 12px}
+.levels h2{margin:0 0 8px}
+.lvl{display:flex;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid var(--line)}
+.lvl:first-of-type{border-top:0}
+.lvl .num{width:40px;height:40px;flex:none;display:grid;place-items:center;font-family:var(--f-hud);font-weight:700;font-size:18px;color:var(--neon);border:2px solid var(--blue);border-radius:6px;background:rgba(31,59,255,.12)}
+.lvl .t{flex:1;min-width:0}
+.lvl .t b{display:block;font-family:var(--f-title);font-weight:400;font-size:22px;letter-spacing:.06em;color:#fff;line-height:1.05}
+.lvl .t span{color:var(--muted);font-size:14px}
+.lvl .q{font-family:var(--f-hud);font-weight:700;color:var(--neon);font-size:13px;letter-spacing:.08em;white-space:nowrap}
+.ticket{width:100%;display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,rgba(31,59,255,.25),rgba(13,19,34,.9));border:1px solid var(--blue);border-left:6px solid var(--neon);border-radius:var(--r);padding:12px 16px}
+.ticket svg{width:38px;height:38px;color:var(--neon);flex:none}
+.ticket .val{font-family:var(--f-title);font-weight:400;font-size:28px;letter-spacing:.04em;color:#fff;line-height:1.02}
+.ticket .val small{display:block;font-family:var(--f-body);font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted);margin-top:3px}
+.ticket .val small.top{font-family:var(--f-hud);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--neon);margin:0 0 2px}
+.field{width:100%}
+.field label{display:block;font-family:var(--f-hud);font-weight:700;letter-spacing:.12em;font-size:12px;color:var(--white);text-transform:uppercase;margin:0 0 6px 2px}
+.field input{width:100%;font:600 17px var(--f-body);color:#fff;background:var(--card);border:1px solid var(--card-bor);border-radius:var(--r);padding:12px 14px}
+.field input:focus{border-color:var(--blue-hi)}
+.field input::placeholder{color:var(--dim)}
+.best{font-family:var(--f-hud);font-weight:600;letter-spacing:.06em;color:var(--muted);font-size:13px;text-align:center}
+.best b{color:var(--neon)}
+.foot{font-size:12px;color:var(--dim);text-align:center;margin-top:auto;padding-top:6px}
+
+/* ---------- Jogo ---------- */
+.game{flex:1;display:grid;grid-template-columns:1fr;gap:12px;align-content:start}
+.topbar{display:flex;align-items:center;gap:10px}
+.topbar .mid{flex:1;min-width:0;text-align:center;line-height:1.05}
+.topbar .mid .a{font-family:var(--f-hud);font-weight:700;letter-spacing:.28em;font-size:11px;color:#fff}
+.topbar .mid .b{font-family:var(--f-title);font-size:26px;letter-spacing:.08em;color:#fff}
+.topbar .mid .c{font-family:var(--f-hud);font-weight:600;font-size:11px;letter-spacing:.16em;color:var(--neon);text-transform:uppercase}
+/* HUD: painel de cronômetro de academia */
+.hud{display:flex;align-items:stretch;border:1px solid var(--blue);border-radius:var(--r);background:#060a14;overflow:hidden;box-shadow:inset 0 0 18px rgba(31,59,255,.25)}
+.hud>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;min-width:0}
+.hud>div+div{border-left:1px solid var(--line)}
+.hud .lab{font-family:var(--f-hud);font-weight:600;font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.hud .big{font-family:var(--f-hud);font-weight:700;font-size:21px;letter-spacing:.04em;color:#fff;line-height:1.1;white-space:nowrap}
+.hud .big.n{color:var(--neon)}
+.hud .streak.hot{background:rgba(54,214,255,.14)}
+.hud .streak.hot .big{color:var(--neon);text-shadow:0 0 10px rgba(54,214,255,.7)}
+.hud .clock .big{color:var(--neon)}
+.hud .clock.low{background:rgba(255,77,109,.14)}
+.hud .clock.low .big{color:var(--bad);animation:pulse .5s ease-in-out infinite}
+/* progresso: 20 LEDs, como o display da esteira */
+.leds{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.leds i{height:9px;border-radius:2px;background:#151d30;transition:background .3s, box-shadow .3s}
+.leds i.ok{background:var(--neon);box-shadow:0 0 8px rgba(54,214,255,.6)}
+.leds i.no{background:var(--bad)}
+.leds i.now{background:#fff;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+
+.stage{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{padding:22px 18px 18px;display:flex;flex-direction:column;gap:16px;min-height:340px}
+.prompt{margin:0;text-align:center;font-family:var(--f-title);font-weight:400;font-size:clamp(28px,7.4vw,34px);letter-spacing:.05em;line-height:1.05;color:#fff}
+.prompt small{display:block;font-family:var(--f-body);font-weight:500;font-size:15px;color:var(--muted);letter-spacing:0;margin-top:6px}
+.word{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.word .w{font-family:var(--f-title);font-size:clamp(46px,13vw,62px);letter-spacing:.04em;line-height:1;color:#fff}
+.word .w.en{color:var(--neon);text-shadow:0 0 16px rgba(54,214,255,.35)}
+.word .w.long{font-family:var(--f-body);font-weight:700;font-size:clamp(22px,6vw,28px);line-height:1.25;text-align:center;letter-spacing:0}
+.word .emo{font-size:44px;line-height:1}
+.spk{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--neon);background:var(--blue);color:#fff;flex:none;box-shadow:0 0 14px rgba(31,59,255,.6)}
+.spk svg{width:22px;height:22px}
+.spk.sm{width:36px;height:36px;border-width:1px}.spk.sm svg{width:17px;height:17px}
+.spk.playing{box-shadow:0 0 0 5px rgba(54,214,255,.35),0 0 20px rgba(54,214,255,.6)}
+.listen{display:flex;align-items:center;justify-content:center;gap:16px;padding:6px 0}
+.listen .spk.xl{width:100px;height:100px;border-width:3px;box-shadow:0 0 0 8px rgba(31,59,255,.18),0 0 30px rgba(31,59,255,.6)}
+.listen .spk.xl svg{width:46px;height:46px}
+.slowbtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:transparent;color:var(--muted);font-family:var(--f-hud);font-weight:700;letter-spacing:.1em;font-size:12px}
+.slowbtn svg{width:16px;height:16px}
+
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--card-bor);border-radius:var(--r);padding:13px 14px;
+  background:var(--card);color:var(--text);font-family:var(--f-body);font-weight:700;font-size:18px;line-height:1.25;transition:transform .08s, border-color .15s, box-shadow .15s}
+.opt .rad{width:20px;height:20px;border-radius:4px;border:2px solid var(--dim);flex:none;display:grid;place-items:center;transform:rotate(45deg)}
+.opt .k{margin-left:auto;font-family:var(--f-hud);font-size:12px;color:var(--dim)}
+.opt:active:not(:disabled){transform:translateY(1px)}
+.opt[aria-pressed="true"]{border-color:var(--blue-hi);background:var(--card-2);box-shadow:0 0 0 2px var(--blue),0 0 18px rgba(31,59,255,.45)}
+.opt[aria-pressed="true"] .rad{border-color:var(--neon)}
+.opt[aria-pressed="true"] .rad::after{content:"";width:8px;height:8px;background:var(--neon)}
+.opt.right{background:rgba(54,214,255,.14);border-color:var(--neon);box-shadow:0 0 0 2px var(--neon),0 0 18px rgba(54,214,255,.4);color:#fff}
+.opt.wrong{background:rgba(255,77,109,.14);border-color:var(--bad);box-shadow:0 0 0 2px rgba(255,77,109,.6);color:#fff}
+.opt:disabled{cursor:default}
+.opts.grid2{grid-template-columns:1fr 1fr}
+.opts.grid2 .opt{justify-content:center;text-align:center;font-size:19px;min-height:60px}
+.opts.grid2 .opt .rad,.opts.grid2 .opt .k{display:none}
+.opts.num .opt{font-family:var(--f-hud);font-size:34px;min-height:76px}
+
+/* imagens (bonequinhos) */
+.opt.pic{flex-direction:column;justify-content:center;gap:6px;min-height:118px;padding:10px 6px}
+.opt.pic svg{width:86px;height:64px;color:#fff}
+.opt.pic[aria-pressed="true"] svg,.opt.pic.right svg{color:var(--neon)}
+.opt.pic .lab{font-family:var(--f-hud);font-weight:700;letter-spacing:.06em;font-size:14px;visibility:hidden;color:var(--muted)}
+.revealed .opt.pic .lab{visibility:visible}
+
+/* tocar no corpo */
+.bodywrap{display:flex;justify-content:center}
+.bodysvg{width:min(220px,62vw);height:auto}
+.bodysvg .torso{fill:#161f35}
+.bp{cursor:pointer;outline:none}
+.bp .s{stroke:#2c3a5e;fill:#2c3a5e;transition:stroke .15s, fill .15s}
+.bp:hover .s{stroke:#3a4d7d;fill:#3a4d7d}
+.bp.sel .s{stroke:var(--blue-hi);fill:var(--blue-hi);filter:drop-shadow(0 0 6px rgba(69,102,255,.9))}
+.bp.right .s{stroke:var(--neon);fill:var(--neon);filter:drop-shadow(0 0 6px rgba(54,214,255,.9))}
+.bp.wrong .s{stroke:var(--bad);fill:var(--bad)}
+.bodysvg text{font:700 9px var(--f-hud);fill:var(--muted);letter-spacing:.06em;visibility:hidden}
+.revealed .bodysvg text{visibility:visible}
+
+/* frase com lacuna */
+.sentence{font-family:var(--f-body);font-weight:600;font-size:clamp(21px,5.6vw,26px);text-align:center;line-height:1.6;color:#fff}
+.blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--neon);padding:0 8px;color:var(--neon);font-weight:800}
+.blank.empty{color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.chip{border:1px solid var(--card-bor);border-radius:var(--r);padding:10px 15px;background:var(--card);color:var(--text);font-family:var(--f-body);font-weight:700;font-size:18px}
+.chip[aria-pressed="true"]{border-color:var(--blue-hi);box-shadow:0 0 0 2px var(--blue)}
+.chip.used{visibility:hidden}
+.answerline{min-height:66px;border-bottom:1px solid var(--line);border-top:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start;justify-content:center}
+.answerline .chip{border-color:var(--blue);background:var(--card-2)}
+.pt{color:var(--muted);text-align:center;font-size:15px}
+.pt b{color:#fff;font-family:var(--f-body);font-weight:700;font-size:20px;display:block;margin-top:2px}
+
+/* montar o treino (ordenar) */
+.slots{display:grid;gap:8px;counter-reset:s}
+.slot{display:flex;align-items:center;gap:12px;min-height:50px;border:1px dashed var(--card-bor);border-radius:var(--r);padding:6px 10px;counter-increment:s}
+.slot::before{content:counter(s);width:30px;height:30px;flex:none;display:grid;place-items:center;font-family:var(--f-hud);font-weight:700;font-size:15px;border:2px solid var(--blue);border-radius:5px;color:var(--neon)}
+.slot .chip{flex:1;text-align:left}
+.slot.right .chip{background:rgba(54,214,255,.14);border-color:var(--neon)}
+.slot.wrong .chip{background:rgba(255,77,109,.14);border-color:var(--bad)}
+.stepbank{display:grid;gap:8px}
+.stepbank .chip{text-align:left;width:100%}
+.stepbank .chip.used{display:none}
+
+/* pares */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:grid;gap:10px;align-content:start}
+.mbtn{border:1px solid var(--card-bor);border-radius:var(--r);padding:12px 8px;min-height:56px;background:var(--card);color:var(--text);font-family:var(--f-body);font-weight:700;font-size:16px;line-height:1.15}
+.mbtn.en{font-family:var(--f-title);font-weight:400;font-size:23px;letter-spacing:.05em;color:#fff}
+.mbtn[aria-pressed="true"]{border-color:var(--blue-hi);box-shadow:0 0 0 2px var(--blue),0 0 14px rgba(31,59,255,.5)}
+.mbtn.done{background:transparent;border-color:rgba(54,214,255,.3);color:var(--neon);cursor:default}
+.mbtn.shake{animation:shake .35s;border-color:var(--bad);background:rgba(255,77,109,.18)}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+/* diálogo */
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{display:flex;gap:10px;align-items:flex-end;max-width:94%}
+.bub .av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:20px;background:var(--card-2);border:2px solid var(--blue)}
+.bub .tx{background:var(--card-2);border:1px solid var(--card-bor);border-radius:12px 12px 12px 3px;padding:9px 12px;font-size:17px;font-weight:600;color:#fff}
+.bub .who{display:block;font-family:var(--f-hud);font-weight:700;font-size:11px;letter-spacing:.14em;color:var(--neon);text-transform:uppercase;margin-bottom:2px}
+.bub .spk{align-self:center}
+
+/* leitura + ficha de treino */
+.scroll{background:var(--card);color:var(--text);border-radius:var(--r);padding:16px 16px 14px;border:1px solid var(--card-bor);font-size:17px;line-height:1.6}
+.scroll .spk{float:right;margin:0 0 6px 10px}
+.sheetcard{background:#f4f7ff;color:#0b1430;border-radius:6px;padding:12px 14px 10px;border-top:8px solid var(--blue);box-shadow:0 6px 0 #0b1fb5;font-family:var(--f-hud)}
+.sheetcard .bh{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px;letter-spacing:.16em;color:var(--blue);border-bottom:2px solid #d5dcf0;padding-bottom:6px;margin-bottom:4px}
+.sheetcard table{width:100%;border-collapse:collapse;font-weight:700;font-size:17px}
+.sheetcard td{padding:5px 2px;border-bottom:1px dashed #d5dcf0}
+.sheetcard td:last-child{text-align:right;color:var(--blue-lo);white-space:nowrap}
+.q{font-family:var(--f-title);font-weight:400;font-size:25px;text-align:center;color:var(--neon);margin:0;letter-spacing:.05em}
+
+/* digitar */
+.typein{width:100%;font:600 20px var(--f-body);color:#fff;background:var(--card);border:1px solid var(--card-bor);border-radius:var(--r);padding:14px;text-align:center}
+.typein:focus{border-color:var(--blue-hi)}
+.hint{font-family:var(--f-hud);font-weight:700;letter-spacing:.1em;color:var(--muted);font-size:12px;text-align:center;text-transform:uppercase}
+
+.action{position:sticky;bottom:0;padding:10px 0 4px;background:linear-gradient(180deg,transparent,var(--bg0) 40%)}
+
+/* feedback */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.sheet.show{transform:none}
+.sheet .in{max-width:640px;margin:0 auto;padding:18px max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom));border-top:4px solid var(--neon);border-radius:14px 14px 0 0;background:linear-gradient(180deg,#0c1a33,#060a14 75%);box-shadow:0 -14px 40px rgba(0,0,0,.6),0 -2px 24px rgba(54,214,255,.25)}
+.sheet.bad .in{border-color:var(--bad);background:linear-gradient(180deg,#2a0c15,#0e0508 75%);box-shadow:0 -14px 40px rgba(0,0,0,.6)}
+.sheet h3{margin:0 0 6px;display:flex;align-items:center;gap:10px;font-family:var(--f-title);font-weight:400;font-size:32px;letter-spacing:.07em;color:var(--neon)}
+.sheet.bad h3{color:var(--bad-ink)}
+.sheet h3 .pts{margin-left:auto;font-family:var(--f-hud);font-weight:700;font-size:16px;color:#fff;letter-spacing:.06em}
+.sheet .ans{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px;margin:4px 0;color:#fff}
+.sheet .ans .lbl{font-family:var(--f-hud);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;display:block}
+.sheet .tip{color:var(--muted);font-size:15px;margin:6px 0 14px}
+.sheet .tip b{color:#fff}
+
+/* overlay nível / sair */
+.over{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,rgba(16,32,110,.96),rgba(2,3,8,.98))}
+.over .box{max-width:420px;width:100%;text-align:center;padding:28px 22px 22px;display:flex;flex-direction:column;gap:12px;align-items:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85)}}
+.over .lv{font-family:var(--f-title);font-size:78px;line-height:.9;color:var(--neon);text-shadow:0 0 24px rgba(54,214,255,.55)}
+.over h2{margin:0;font-family:var(--f-title);font-weight:400;font-size:34px;letter-spacing:.07em;color:#fff}
+.over p{margin:0;color:var(--muted)}
+.ecg{width:220px;height:44px}
+.ecg path{fill:none;stroke:var(--neon);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:320;stroke-dashoffset:320;animation:beat 1.6s ease-out infinite;filter:drop-shadow(0 0 4px rgba(54,214,255,.9))}
+@keyframes beat{60%{stroke-dashoffset:0}100%{stroke-dashoffset:-320}}
+.bonus{display:flex;align-items:center;gap:10px;font-family:var(--f-title);font-size:28px;color:#021018;background:var(--neon);padding:4px 18px 4px 6px;border-radius:999px;letter-spacing:.05em}
+.bonus .plate{width:40px;height:40px;border-radius:50%;background:#021018;color:var(--neon);display:grid;place-items:center;font-size:12px;font-family:var(--f-hud);font-weight:700}
+
+/* fim */
+.end{flex:1;max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px;align-items:center;padding-top:4px}
+.score{width:100%;padding:22px 18px 18px;text-align:center}
+.score .big{font-family:var(--f-hud);font-weight:700;font-size:clamp(56px,17vw,80px);line-height:1;color:var(--neon);text-shadow:0 0 22px rgba(54,214,255,.5)}
+.score .lab{font-family:var(--f-hud);font-weight:700;letter-spacing:.24em;font-size:12px;color:var(--muted);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.stats div{display:flex;flex-direction:column;gap:2px}
+.stats b{font-family:var(--f-hud);font-weight:700;font-size:24px;color:#fff}
+.stats span{font-family:var(--f-hud);font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+/* voucher: passe de acesso */
+.pass{width:100%;background:linear-gradient(160deg,#0f1c4a,#060a18 70%);border:1px solid var(--blue);border-radius:14px;overflow:hidden;box-shadow:0 0 30px rgba(31,59,255,.4);text-align:left;position:relative}
+.pass .ph{display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;padding:11px 16px}
+.pass .ph img{width:34px;height:34px;object-fit:cover;border-radius:6px;background:#000}
+.pass .ph b{font-family:var(--f-title);font-weight:400;font-size:21px;letter-spacing:.08em;line-height:1;white-space:nowrap}
+.pass .ph span{margin-left:auto;font-family:var(--f-hud);font-weight:700;letter-spacing:.14em;font-size:11px;background:var(--neon);color:#021018;padding:3px 9px;border-radius:99px}
+.pass .pb{padding:16px 16px 12px;display:grid;gap:6px}
+.pass .vt{font-family:var(--f-hud);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--neon)}
+.pass .vp{font-family:var(--f-title);font-size:38px;line-height:1;color:#fff;letter-spacing:.03em}
+.pass .vs{font-size:15px;color:var(--muted)}
+.pass .vs b{color:#fff}
+.pass .code{justify-self:start;margin:6px 0 2px;font-family:var(--f-hud);font-weight:700;font-size:26px;letter-spacing:.14em;background:#000;color:var(--neon);padding:6px 16px;border-radius:6px;border:1px solid var(--neon);white-space:nowrap;max-width:100%}
+.pass .vf{font-size:13px;color:var(--muted)}
+.pass .bars{height:34px;margin:4px 16px 14px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 7px,transparent 7px 9px,#fff 9px 10px,transparent 10px 14px);opacity:.85}
+.missed{width:100%;padding:18px}
+.missed h3{margin:0 0 10px}
+.missed ul{padding-left:20px;margin:0}
+.missed li{margin:6px 0;color:var(--muted)}
+.missed li b{color:#fff}
+.sent{font-size:14px;color:var(--muted);text-align:center;min-height:1em}
+
+/* Computador: painéis laterais */
+.side{display:none}
+@media (min-width:1000px){
+  .game{grid-template-columns:250px minmax(0,1fr) 250px;gap:22px;align-items:start}
+  .game .topwrap{grid-column:1/-1}
+  .side{display:flex;flex-direction:column;gap:10px;padding:18px 16px;position:sticky;top:14px}
+  .side h4{margin:0}
+  .side .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:7px 2px;font-family:var(--f-body);font-weight:600;font-size:14px;color:var(--muted)}
+  .side .row b{font-family:var(--f-hud);font-weight:700;font-size:17px;color:#fff}
+  .side .lvname{font-family:var(--f-title);font-size:28px;text-align:center;color:var(--neon);line-height:1;letter-spacing:.05em}
+  .side .topic{color:var(--muted);text-align:center;font-size:14px}
+  .ficha{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-family:var(--f-hud);font-weight:600;font-size:13px}
+  .ficha div{display:flex;justify-content:space-between;line-height:1.75;color:var(--dim);border-bottom:1px dashed rgba(110,140,255,.12)}
+  .ficha div:last-child{border-bottom:0}
+  .ficha div.ok{color:var(--neon)} .ficha div.no{color:var(--bad);text-decoration:line-through}
+  .ficha div.now{color:#fff}
+  .action{position:static;background:none}
+  .card{min-height:430px;padding:28px 30px 24px}
+}
+@media (max-width:370px){.hud .big{font-size:18px}.hud .lab{font-size:9px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Áudios MP3 (gerados pelo build.py com voz neural em inglês) -->
+<script>window.AUDIO = {"hello":"audio/hello.mp3","eight":"audio/eight.mp3","leg":"audio/leg.mp3","gym":"audio/gym.mp3","squat":"audio/squat.mp3","the-coach-shows-me-the-exercises":"audio/the-coach-shows-me-the-exercises.mp3","i-work-out-in-the-morning":"audio/i-work-out-in-the-morning.mp3","first-i-warm-up":"audio/first-i-warm-up.mp3","then-i-do-ten-squats":"audio/then-i-do-ten-squats.mp3","after-that-i-rest":"audio/after-that-i-rest.mp3","finally-i-stretch":"audio/finally-i-stretch.mp3","do-three-sets-of-ten-squats":"audio/do-three-sets-of-ten-squats.mp3","welcome-to-omega-fitness-what-is-your-goal":"audio/welcome-to-omega-fitness-wh-b42c7ee6.mp3","i-want-to-be-stronger-and-healthier":"audio/i-want-to-be-stronger-and-healthier.mp3","take-a-break-and-drink-some-water":"audio/take-a-break-and-drink-some-water.mp3","i-always-stretch-before-and-after-my-workout":"audio/i-always-stretch-before-and-b6f91a7e.mp3","ana-goes-to-omega-fitness-every-monday-before-work-monday-is-leg-day-first-she-warms-up-on-the-treadmill-then-she-follows-her-workout-card-squats-three-sets-of-twelve-lunges-three-sets-of-ten-plank-thirty-seconds-finally-she-stretches-and-drinks-water":"audio/ana-goes-to-omega-fitness-e-945fc8e2.mp3","come-on-one-more-rep-you-can-do-it":"audio/come-on-one-more-rep-you-can-do-it.mp3","i-go-to-the-gym-every-morning":"audio/i-go-to-the-gym-every-morning.mp3","hi-it-s-my-first-day-at-the-gym":"audio/hi-it-s-my-first-day-at-the-gym.mp3","sorry-i-m-tired":"audio/sorry-i-m-tired.mp3","please":"audio/please.mp3","thank-you":"audio/thank-you.mp3","sorry":"audio/sorry.mp3","goodbye":"audio/goodbye.mp3","come-on":"audio/come-on.mp3","head":"audio/head.mp3","arm":"audio/arm.mp3","back":"audio/back.mp3","water":"audio/water.mp3","dumbbell":"audio/dumbbell.mp3","treadmill":"audio/treadmill.mp3","jump-rope":"audio/jump-rope.mp3","mat":"audio/mat.mp3","bench":"audio/bench.mp3","warm-up":"audio/warm-up.mp3","stretch":"audio/stretch.mp3","sets":"audio/sets.mp3","reps":"audio/reps.mp3","rest":"audio/rest.mp3","three":"audio/three.mp3","six":"audio/six.mp3","ten":"audio/ten.mp3"};</script>
+
+<script>
+'use strict';
+/* ============================================================
+   CONFIGURAÇÃO — mude aqui
+   ============================================================ */
+const CONFIG = {
+  WEBHOOK: '',            // URL do n8n que recebe o resultado. Vazio = descobre sozinho quando o jogo é servido pelo n8n
+  MODO_PADRAO: '',        // preenchido pelo n8n com o ?modo= do link (classico | desafiador)
+  MIN_ACERTOS: 14,        // acertos mínimos (de 20) para ganhar o prêmio
+  TEMPO_DESAFIADOR: 25,   // segundos por exercício no modo Desafiador
+  TEMPO_LONGO: 40,        // segundos nos exercícios longos (leitura, ditado e montar o treino)
+  MULT_DESAFIADOR: 1.5,   // multiplicador de pontos no Desafiador
+  BONUS_NIVEL: {2: 250, 3: 500},
+  PREMIO: '4 aulas experimentais',
+  PREMIO_SUB: 'na Mister Wiz',
+  VALIDADE_DIAS: 30,
+  PARCEIRO: 'Ômega Fitness',
+  INSTAGRAM: 'omegafitness.academia',
+  LOGO: 'data:image/jpeg;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAJQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABKAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEoCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABKAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAABgQAAAAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAAAAAAf/Z',  // o build.py embute o logo dentro do HTML
+  ORIGEM: 'omega-fitness'
+};
+
+const LEVELS = {
+  1: {name: 'Warm-Up',      pt: 'Aquecimento',   topic: 'Palavras do dia a dia, números e corpo'},
+  2: {name: 'Training Day', pt: 'Dia de treino', topic: 'A academia, os movimentos e as primeiras frases'},
+  3: {name: 'Omega Mode',   pt: 'Modo Ômega',    topic: 'Diálogos, comandos do coach, ficha e ditado'}
+};
+
+/* Bonequinhos (SVG, cor = currentColor) */
+const FIG = {
+  squat:'<svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="11" r="6" fill="currentColor"/><path d="M33 18l-5 16 16 2 2 16M31 22l20 2M10 56h60"/></svg>',
+  pushup:'<svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="27" r="6" fill="currentColor"/><path d="M22 31l46 12M27 33l-1 16M68 43v6M6 52h70"/></svg>',
+  plank:'<svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="40" r="6" fill="currentColor"/><path d="M20 43h50M24 44v7h14M70 43v8M6 54h70"/></svg>',
+  lunge:'<svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="8" r="6" fill="currentColor"/><path d="M38 15v17M38 21l-7 9M38 21l7 9M38 32l15 3v19M38 32l-11 15-12 3M8 56h66"/></svg>',
+  rest:'<svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="14" r="6" fill="currentColor"/><path d="M28 21l2 17h20v16M30 26l9 7M14 40h44M18 40v14M54 40v14M58 8h8l-8 9h8"/></svg>',
+  water:'<svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M35 4h10M34 10h12l4 7v35a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4V17z"/><path d="M30 32c4-3 7 3 10 0s7 3 10 0"/></svg>'
+};
+
+/* ============================================================
+   CONTEÚDO — 20 exercícios (5 + 8 + 7), do mais fácil ao mais difícil.
+   Todo texto em inglês com "audio" (e os pares do "Ligue os pares") ganha MP3 no build.
+   Repetição espaçada: water, ten, squat, coach, morning, rest e stretch voltam nos níveis seguintes.
+   ============================================================ */
+const EXERCISES = /*__DATA_START__*/[
+  // ---------- NÍVEL 1 · WARM-UP (5) ----------
+  {level:1, type:'choice', prompt:'O que significa?', word:'Hello', audio:'Hello', emoji:'👋',
+   options:['Olá','Tchau','Obrigado','Desculpe'], answer:'Olá',
+   tip:'<b>Hello</b> é o cumprimento mais comum em inglês: Olá / Oi.'},
+  {level:1, type:'match', prompt:'Ligue os pares', sub:'Toque numa palavra em inglês e depois na tradução',
+   pairs:[['Please','Por favor'],['Thank you','Obrigado(a)'],['Sorry','Desculpe'],['Goodbye','Tchau'],['Come on!','Vamos!']],
+   tip:'<b>Come on!</b> é o "vamos!" que o coach grita no fim da série.'},
+  {level:1, type:'listen', prompt:'Ouça e toque no número', sub:'Na academia tudo é contado: reps!', audio:'Eight', num:true,
+   options:['3','6','8','10'], answer:'8', say:{'3':'Three','6':'Six','8':'Eight','10':'Ten'},
+   tip:'<b>Three</b> = 3 · <b>Six</b> = 6 · <b>Eight</b> = 8 · <b>Ten</b> = 10.'},
+  {level:1, type:'body', prompt:'Ouça e toque no corpo', sub:'Onde fica essa parte do corpo?', audio:'Leg', answer:'Leg',
+   tip:'<b>Head</b> = cabeça · <b>Arm</b> = braço · <b>Hand</b> = mão · <b>Leg</b> = perna.'},
+  {level:1, type:'match', prompt:'Ligue os pares', sub:'O corpo trabalhando',
+   pairs:[['Head','Cabeça'],['Arm','Braço'],['Leg','Perna'],['Back','Costas'],['Water','Água']],
+   tip:'<b>Back</b> = costas. No plural: arms, legs. E nunca esqueça a <b>water</b>!'},
+
+  // ---------- NÍVEL 2 · TRAINING DAY (8) ----------
+  {level:2, type:'choice', prompt:'O que significa?', word:'Gym', audio:'Gym', emoji:'🏋️',
+   options:['Academia','Treinador(a)','Esteira','Halter'], answer:'Academia',
+   tip:'<b>Gym</b> = academia. Fala-se "djím". <b>I go to the gym</b> = eu vou à academia.'},
+  {level:2, type:'match', prompt:'Equipamentos da academia', sub:'Ligue cada equipamento à tradução',
+   pairs:[['Dumbbell','Halter'],['Treadmill','Esteira'],['Jump rope','Corda de pular'],['Mat','Colchonete'],['Bench','Banco']],
+   tip:'<b>Dumbbell</b> = halter · <b>treadmill</b> = esteira · <b>bench</b> = banco (do supino).'},
+  {level:2, type:'pics', prompt:'Ouça e toque no movimento', audio:'Squat',
+   options:[{v:'Squat',fig:'squat'},{v:'Push-up',fig:'pushup'},{v:'Plank',fig:'plank'},{v:'Lunge',fig:'lunge'}], answer:'Squat',
+   tip:'<b>Squat</b> = agachamento · <b>Push-up</b> = flexão · <b>Plank</b> = prancha · <b>Lunge</b> = avanço.'},
+  {level:2, type:'fill', prompt:'Complete a frase', sentence:'The ___ shows me the exercises.',
+   options:['coach','treadmill','water'], answer:'coach', audio:'The coach shows me the exercises.',
+   pt:'O treinador me mostra os exercícios.',
+   tip:'Quem mostra os exercícios é o <b>coach</b> (treinador). <b>Exercises</b> = exercícios.'},
+  {level:2, type:'build', prompt:'Monte a frase em inglês', pt:'Eu treino de manhã.',
+   answer:'I work out in the morning', extra:['night','at','works'], audio:'I work out in the morning.',
+   tip:'<b>I work out</b> = eu treino · <b>in the morning</b> = de manhã.'},
+  {level:2, type:'match', prompt:'A rotina do treino', sub:'Ligue os pares',
+   pairs:[['Warm-up','Aquecimento'],['Stretch','Alongar'],['Sets','Séries'],['Reps','Repetições'],['Rest','Descanso']],
+   tip:'<b>3 sets of 10 reps</b> = 3 séries de 10 repetições. <b>Rest</b> = descanso.'},
+  {level:2, type:'order', prompt:'Monte o treino na ordem', sub:'Toque nos passos do primeiro ao último',
+   steps:[{audio:'First, I warm up.'},{audio:'Then, I do ten squats.'},{audio:'After that, I rest.'},{audio:'Finally, I stretch.'}],
+   tip:'<b>First</b> = primeiro · <b>Then</b> = depois · <b>After that</b> = em seguida · <b>Finally</b> = por fim.'},
+  {level:2, type:'fill', prompt:'Complete a frase', sentence:'Do three ___ of ten squats.',
+   options:['sets','legs','water'], answer:'sets', audio:'Do three sets of ten squats.',
+   pt:'Faça três séries de dez agachamentos.',
+   tip:'<b>Sets</b> = séries. <b>Ten</b> e <b>squats</b> você já conhece!'},
+
+  // ---------- NÍVEL 3 · OMEGA MODE (7) ----------
+  {level:3, type:'choice', prompt:'Qual é a tradução certa?', word:"Hi, it's my first day at the gym.", audio:"Hi, it's my first day at the gym.", long:true,
+   options:['Oi, é meu primeiro dia na academia.','Oi, é meu último dia na academia.','Oi, é minha primeira corrida na esteira.','Tchau, é meu primeiro dia na academia.'],
+   answer:'Oi, é meu primeiro dia na academia.',
+   tip:'<b>First day</b> = primeiro dia · <b>at the gym</b> = na academia.'},
+  {level:3, type:'dialog', prompt:'Escolha a melhor resposta',
+   lines:[{who:'Coach', av:'📣', text:'Welcome to Ômega Fitness! What is your goal?', audio:'Welcome to Omega Fitness! What is your goal?'}],
+   options:['I want to be stronger and healthier.','My goal is a dumbbell.','Goodbye, coach.','Ten reps, please.'],
+   answer:'I want to be stronger and healthier.', audio:'I want to be stronger and healthier.',
+   tip:'<b>Goal</b> = objetivo · <b>stronger</b> = mais forte · <b>healthier</b> = mais saudável.'},
+  {level:3, type:'coach', prompt:'Coach says!', sub:'Só áudio: ouça o comando e toque na figura certa',
+   audio:'Take a break and drink some water!',
+   options:[{v:'Water',fig:'water'},{v:'Plank',fig:'plank'},{v:'Squat',fig:'squat'},{v:'Lunge',fig:'lunge'}], answer:'Water',
+   tip:'<b>Take a break</b> = faça uma pausa · <b>drink some water</b> = beba um pouco de água.'},
+  {level:3, type:'build', prompt:'Monte a frase em inglês', pt:'Eu sempre alongo antes e depois do meu treino.',
+   answer:'I always stretch before and after my workout', extra:['never','during','stretches'],
+   audio:'I always stretch before and after my workout.',
+   tip:'<b>Always</b> = sempre (vem antes do verbo) · <b>before</b> = antes · <b>after</b> = depois.'},
+  {level:3, type:'read', prompt:'Leia a ficha e responda',
+   text:'Ana goes to Ômega Fitness every Monday before work. Monday is leg day! First, she warms up on the treadmill. Then she follows her workout card. Finally, she stretches and drinks water.',
+   audio:'Ana goes to Omega Fitness every Monday before work. Monday is leg day! First, she warms up on the treadmill. Then she follows her workout card: squats, three sets of twelve. Lunges, three sets of ten. Plank, thirty seconds. Finally, she stretches and drinks water.',
+   card:[{t:'Warm-up · treadmill', v:'10 min'},{t:'Squats', v:'3 × 12'},{t:'Lunges', v:'3 × 10'},{t:'Plank', v:'30 s'},{t:'Stretch', v:'5 min'}],
+   question:'How many sets of squats does Ana do?', options:['Three','Twelve','Ten','Five'], answer:'Three',
+   tip:'Na ficha: "Squats <b>3 × 12</b>" = <b>três</b> séries de doze repetições.'},
+  {level:3, type:'dialog', prompt:'Escolha a melhor resposta', speaker:'coach',
+   lines:[{who:'Aluno', av:'🥵', text:"Sorry, I'm tired!", audio:"Sorry, I'm tired!"}],
+   options:['Come on! One more rep! You can do it!','Good morning! What is your goal?','Sorry, I am a treadmill.','Goodbye, see you.'],
+   answer:'Come on! One more rep! You can do it!', audio:'Come on! One more rep! You can do it!',
+   tip:'<b>One more rep</b> = mais uma repetição · <b>You can do it</b> = você consegue.'},
+  {level:3, type:'type', prompt:'Desafio final: ouça e escreva', sub:'Escreva em inglês exatamente o que ouvir',
+   audio:'I go to the gym every morning.', answer:'I go to the gym every morning.',
+   accept:['i go to the gym every morning','i go to gym every morning'], words:7,
+   tip:'<b>I go to the gym</b> = eu vou à academia · <b>every morning</b> = toda manhã.'}
+]/*__DATA_END__*/;
+
+/* ============================================================
+   Utilidades
+   ============================================================ */
+const $ = (s, el = document) => el.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const fmt = n => Math.round(n).toLocaleString('pt-BR');
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('mwc-omega-' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('mwc-omega-' + k, JSON.stringify(v)); } catch(e){} }
+};
+
+const ICON = {
+  spk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  slow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 13V9M9 3h6"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  sound:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  mute:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  watch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V10M10 2.5h4M12 2.5v4M18.5 6.5l1.5-1.5"/></svg>',
+  dumbbell:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="9" width="2.5" height="6" rx="1"/><rect x="4" y="6" width="3.5" height="12" rx="1"/><rect x="7.5" y="10.8" width="9" height="2.4"/><rect x="16.5" y="6" width="3.5" height="12" rx="1"/><rect x="20.5" y="9" width="2.5" height="6" rx="1"/></svg>',
+  pulse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l2-5 4 10 2-5h7"/></svg>',
+  pass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9v6M9 9v6M11 9v6M14 9v6M18 9v6" stroke-linecap="round"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v3h3v2a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V19h3v2H8v-2h3v-3.1A5 5 0 0 1 8.6 13 5 5 0 0 1 4 8V6h3zm-1 5a3 3 0 0 0 1.3 2.5A9 9 0 0 1 7 8zm12 0h-1a9 9 0 0 1-.3 2.5A3 3 0 0 0 18 8z"/></svg>'
+};
+const ECG = '<svg class="ecg" viewBox="0 0 220 44" aria-hidden="true"><path d="M2 24h62l8-16 10 32 9-26 6 10h121"/></svg>';
+
+/* ============================================================
+   Modo (classico | desafiador)
+   ============================================================ */
+const params = new URLSearchParams(location.search);
+let selMode = /desafi|challenge|hard/i.test(params.get('modo') || params.get('mode') || CONFIG.MODO_PADRAO || '') ? 'desafiador' : 'classico';
+const isHard = () => S ? S.mode === 'desafiador' : selMode === 'desafiador';
+const modeName = m => m === 'desafiador' ? 'Desafiador' : 'Clássico';
+let timerId = null;
+
+/* ============================================================
+   Áudio — MP3 neural; reserva = voz do navegador SÓ se for inglesa
+   ============================================================ */
+const AUDIO = window.AUDIO || {};
+const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+let curAudio = null, enVoice = null;
+function pickVoice(){
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices().filter(v => /^en[-_](US|GB|AU|CA)/i.test(v.lang));
+  const score = v => (/natural|neural|online/i.test(v.name) ? 4 : 0) + (/google us|aria|jenny|guy|samantha|alex/i.test(v.name) ? 2 : 0) + (/en[-_]us/i.test(v.lang) ? 1 : 0);
+  enVoice = vs.sort((a, b) => score(b) - score(a))[0] || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function stopAudio(){
+  try { if (curAudio) { curAudio.pause(); curAudio = null; } } catch(e){}
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e){}
+}
+function play(text, slow = false, btn = null){
+  stopAudio();
+  if (!text) return;
+  const src = AUDIO[slug(text)];
+  const mark = on => btn && btn.classList.toggle('playing', on);
+  if (src) {
+    const a = new Audio(src);
+    a.playbackRate = slow ? 0.72 : 1;
+    try { a.preservesPitch = true; } catch(e){}
+    curAudio = a; mark(true);
+    a.onended = a.onpause = () => mark(false);
+    a.play().catch(() => mark(false));
+    return;
+  }
+  if (!enVoice) return;   // sem voz inglesa instalada: silêncio (nada de sotaque estranho)
+  try {
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = enVoice; u.lang = enVoice.lang; u.rate = slow ? 0.65 : 0.92;
+    u.onend = () => mark(false); mark(true);
+    speechSynthesis.speak(u);
+  } catch(e){}
+}
+
+/* Efeitos sonoros curtos (WebAudio, sem arquivos) */
+let actx = null, sfxOn = store.get('sfx', true);
+function tone(seq){
+  if (!sfxOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = actx.currentTime;
+    seq.forEach(([f, d, at, type = 'triangle', vol = .16]) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(vol, t0 + at + .015); g.gain.exponentialRampToValueAtTime(.001, t0 + at + d);
+      o.connect(g).connect(actx.destination); o.start(t0 + at); o.stop(t0 + at + d + .05);
+    });
+  } catch(e){}
+}
+const SFX = {
+  ok:   () => tone([[784,.18,0],[1175,.32,.09]]),
+  bad:  () => tone([[196,.28,0,'sawtooth',.07],[147,.32,.12,'sawtooth',.06]]),
+  tap:  () => tone([[520,.06,0,'sine',.08]]),
+  tick: () => tone([[1200,.05,0,'square',.04]]),
+  pair: () => tone([[880,.12,0,'sine',.1]]),
+  level:() => tone([[523,.16,0],[659,.16,.13],[784,.16,.26],[1047,.5,.39]]),
+  win:  () => tone([[523,.2,0],[659,.2,.15],[784,.2,.3],[1047,.25,.45],[1319,.6,.62]])
+};
+
+/* ============================================================
+   Estado
+   ============================================================ */
+let S = null;
+function newState(){
+  return {i:0, score:0, shown:0, streak:0, bestStreak:0, correct:0, results:[], mode:selMode,
+          name:(store.get('name','') || ''), started:Date.now(), id:Math.random().toString(36).slice(2,10) + Date.now().toString(36)};
+}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+function renderHome(){
+  stopTimer(); stopAudio(); hideSheet(); S = null;
+  const best = store.get('best-' + selMode, 0);
+  app.innerHTML = `
+  <main class="home">
+    <header class="brand">
+      <img class="logo" src="${CONFIG.LOGO}" alt="Academia ${esc(CONFIG.PARCEIRO)}">
+      <div class="mw">MISTER WIZ</div>
+      <h1>CHALLENGE</h1>
+      <span class="ribbon">${esc(CONFIG.PARCEIRO)}</span>
+      <div class="sub">Inglês de academia em 5 minutos · <a href="https://www.instagram.com/${CONFIG.INSTAGRAM}/" target="_blank" rel="noopener">@${esc(CONFIG.INSTAGRAM)}</a></div>
+    </header>
+
+    <div class="modes" role="group" aria-label="Escolha o modo">
+      <button class="mode" data-mode="classico" aria-pressed="${selMode === 'classico'}">${ICON.dumbbell}<b>CLÁSSICO</b><span>Sem pressa, no seu ritmo</span></button>
+      <button class="mode" data-mode="desafiador" aria-pressed="${selMode === 'desafiador'}">${ICON.watch}<b>DESAFIADOR</b><span>${CONFIG.TEMPO_DESAFIADOR}s por exercício · pontos ×${String(CONFIG.MULT_DESAFIADOR).replace('.', ',')}</span></button>
+    </div>
+
+    <section class="panel levels" aria-label="Níveis">
+      <h2 class="orn">Treino de hoje</h2>
+      ${[1,2,3].map(n => `<div class="lvl"><div class="num">${n}</div><div class="t"><b>${LEVELS[n].name}</b><span>${LEVELS[n].topic}</span></div><div class="q">${EXERCISES.filter(e => e.level === n).length} sets</div></div>`).join('')}
+    </section>
+
+    <div class="ticket" role="note">
+      ${ICON.pass}
+      <span class="val"><small class="top">Prêmio do desafio</small>${esc(CONFIG.PREMIO.toUpperCase())}<small>${esc(CONFIG.PREMIO_SUB)} · ${CONFIG.MIN_ACERTOS} de 20 acertos</small></span>
+    </div>
+
+    <div class="field">
+      <label for="nm">Seu nome (aparece no prêmio)</label>
+      <input id="nm" maxlength="40" autocomplete="given-name" placeholder="Ex.: Ana" value="${esc(store.get('name',''))}">
+    </div>
+
+    <button class="btn" id="go">${ICON.dumbbell} Começar o treino</button>
+    <div class="best">${best ? `SEU RECORDE NO ${modeName(selMode).toUpperCase()}: <b>${fmt(best)}</b> PTS` : 'Acerte ' + CONFIG.MIN_ACERTOS + ' de 20 e ganhe o prêmio'}</div>
+    <div class="foot">Mister Wiz Escola de Líderes · Caratinga</div>
+  </main>`;
+  app.querySelectorAll('.mode').forEach(b => b.onclick = () => {
+    store.set('name', $('#nm').value.trim());
+    selMode = b.dataset.mode; SFX.tap(); renderHome();
+  });
+  $('#go').onclick = start;
+  $('#nm').addEventListener('keydown', e => { if (e.key === 'Enter') start(); });
+}
+
+function start(){
+  const nm = ($('#nm')?.value || '').trim();
+  store.set('name', nm);
+  S = newState(); S.name = nm;
+  try { const a = new Audio(); a.play().catch(()=>{}); } catch(e){}   // destrava o áudio no iPhone
+  showLevel(1, 0, () => renderGame());
+}
+
+/* ============================================================
+   JOGO
+   ============================================================ */
+let ctx = null;   // {canCheck, check, pick, mark}
+const timeFor = ex => ['read','type','order'].includes(ex.type) ? CONFIG.TEMPO_LONGO : CONFIG.TEMPO_DESAFIADOR;
+
+function renderGame(){
+  const ex = EXERCISES[S.i];
+  const L = LEVELS[ex.level];
+  const total = EXERCISES.length;
+  const hard = isHard();
+  app.innerHTML = `
+  <div class="game">
+    <div class="topwrap" style="display:grid;gap:10px">
+      <div class="topbar">
+        <button class="iconbtn" id="homeb" aria-label="Sair do jogo">${ICON.home}</button>
+        <div class="mid"><div class="a">MISTER WIZ</div><div class="b">CHALLENGE</div><div class="c">${esc(CONFIG.PARCEIRO)} · ${modeName(S.mode)}</div></div>
+        <button class="iconbtn" id="sfxb" aria-label="Efeitos sonoros">${sfxOn ? ICON.sound : ICON.mute}</button>
+      </div>
+      <div class="hud" role="status" aria-live="polite">
+        <div><span class="lab">SET</span><span class="big n">${String(S.i + 1).padStart(2,'0')}/${total}</span></div>
+        <div><span class="lab">PTS</span><span class="big" id="scoreTxt">${fmt(S.shown)}</span></div>
+        <div class="streak ${S.streak >= 3 ? 'hot' : ''}" id="streakBox"><span class="lab">STREAK</span><span class="big">×<span id="streakTxt">${S.streak}</span></span></div>
+        ${hard ? `<div class="clock" id="clock"><span class="lab">TEMPO</span><span class="big" id="clockTxt">0:${String(timeFor(ex)).padStart(2,'0')}</span></div>` : ''}
+      </div>
+      <div class="leds" id="leds" aria-label="Progresso ${S.i} de ${total}">${EXERCISES.map((e, k) => `<i class="${ledCls(k)}"></i>`).join('')}</div>
+    </div>
+
+    <aside class="side panel" aria-label="Ficha de treino">
+      <h4 class="orn">Ficha de treino</h4>
+      <div class="lvname">Level ${ex.level}<br><span style="font-size:22px;color:#fff">${esc(L.name)}</span></div>
+      <div class="topic">${esc(L.topic)}</div>
+      <div class="ficha">${EXERCISES.map((e, k) => `<div class="${k < S.i ? (S.results[k]?.ok ? 'ok' : 'no') : (k === S.i ? 'now' : '')}"><span>Set ${String(k + 1).padStart(2,'0')}</span><span>${k < S.i ? (S.results[k]?.ok ? '✓' : '✗') : (k === S.i ? '◀' : '·')}</span></div>`).join('')}</div>
+    </aside>
+
+    <main class="stage">
+      <div class="orn">Level ${ex.level} · ${esc(L.name)}</div>
+      <section class="panel card" id="card"></section>
+      <div class="action"><button class="btn" id="checkb" disabled>${ICON.dumbbell} Check</button></div>
+    </main>
+
+    <aside class="side panel" aria-label="Ranking">
+      <h4 class="orn">Ranking</h4>
+      <div class="row">Pontos <b id="sideScore">${fmt(S.shown)}</b></div>
+      <div class="row">Acertos <b>${S.correct}</b></div>
+      <div class="row">Streak <b>×${S.streak}</b></div>
+      <div class="row">Melhor sequência <b>×${S.bestStreak}</b></div>
+      <div class="row">Recorde <b>${fmt(store.get('best-' + S.mode, 0))}</b></div>
+      <div class="row">Modo <b>${modeName(S.mode)}</b></div>
+      <div class="row">Prêmio com <b>${CONFIG.MIN_ACERTOS}/20</b></div>
+    </aside>
+  </div>`;
+
+  $('#homeb').onclick = confirmLeave;
+  $('#sfxb').onclick = () => { sfxOn = !sfxOn; store.set('sfx', sfxOn); $('#sfxb').innerHTML = sfxOn ? ICON.sound : ICON.mute; };
+  const card = $('#card');
+  const checkb = $('#checkb');
+  ctx = null;
+  RENDER[ex.type](ex, card);
+  const refresh = () => { checkb.disabled = !(ctx && ctx.canCheck()); };
+  ctx.refresh = refresh; refresh();
+  checkb.onclick = () => { if (ctx && ctx.canCheck()) finish(ctx.check()); };
+  if (ex.type === 'match') $('.action').style.display = 'none';
+  window.scrollTo({top:0});
+  startTimer(ex);
+}
+function ledCls(k){
+  if (k < S.i || (k === S.i && S.results[k])) return S.results[k]?.ok ? 'ok' : 'no';
+  return k === S.i ? 'now' : '';
+}
+
+function head(ex, extra = ''){
+  return `<h2 class="prompt">${esc(ex.prompt)}${ex.sub ? `<small>${esc(ex.sub)}</small>` : ''}</h2>${extra}`;
+}
+function spkBtn(text, cls = ''){
+  return `<button class="spk ${cls}" data-say="${esc(text)}" aria-label="Ouvir">${ICON.spk}</button>`;
+}
+function listenBox(text){
+  return `<div class="listen">${spkBtn(text, 'xl')}<button class="slowbtn" data-say="${esc(text)}" data-slow="1">${ICON.slow} LENTO</button></div>`;
+}
+function wireSpk(root){
+  root.querySelectorAll('[data-say]').forEach(b => b.onclick = e => { e.stopPropagation(); play(b.dataset.say, b.dataset.slow === '1', b); });
+}
+function optionList(opts, cls = ''){
+  return `<div class="opts ${cls}" role="radiogroup">${opts.map((o, k) => `<button class="opt" role="radio" aria-pressed="false" data-v="${esc(o)}"><span class="rad"></span><span>${esc(o)}</span><span class="k">${k + 1}</span></button>`).join('')}</div>`;
+}
+function picList(opts){
+  return `<div class="opts grid2" role="radiogroup">${opts.map(o => `<button class="opt pic" role="radio" aria-pressed="false" data-v="${esc(o.v)}" aria-label="Opção">${FIG[o.fig]}<span class="lab">${esc(o.v)}</span></button>`).join('')}</div>`;
+}
+function wireOpts(root, onPick){
+  const btns = [...root.querySelectorAll('.opt')];
+  btns.forEach(b => b.onclick = () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    SFX.tap(); onPick(b.dataset.v); ctx.refresh();
+  });
+}
+function single(ex, card, onPick){
+  let sel = null;
+  ctx = {canCheck:() => sel != null, check:() => sel === ex.answer, pick:() => sel};
+  wireOpts(card, v => { sel = v; onPick && onPick(v); }); wireSpk(card);
+}
+const autoplay = (text, big = true) => setTimeout(() => { if (S && !S.locked) play(text, false, big ? $('.spk.xl') : null); }, 350);
+
+/* Silhueta para "toque no corpo" */
+const BODY = `<svg class="bodysvg" viewBox="0 0 160 210" role="group" aria-label="Corpo">
+  <path class="torso" d="M62 40h36l5 64H57z"/>
+  <g class="bp" data-v="Head" tabindex="0" role="button" aria-label="Opção A"><circle class="s" cx="80" cy="21" r="14"/></g>
+  <g class="bp" data-v="Arm" tabindex="0" role="button" aria-label="Opção B"><path class="s" d="M62 44L44 94" stroke-width="12" stroke-linecap="round"/><path class="s" d="M98 44l18 50" stroke-width="12" stroke-linecap="round"/></g>
+  <g class="bp" data-v="Hand" tabindex="0" role="button" aria-label="Opção C"><circle class="s" cx="40" cy="106" r="8"/><circle class="s" cx="120" cy="106" r="8"/></g>
+  <g class="bp" data-v="Leg" tabindex="0" role="button" aria-label="Opção D"><path class="s" d="M70 106l-4 84" stroke-width="14" stroke-linecap="round"/><path class="s" d="M90 106l4 84" stroke-width="14" stroke-linecap="round"/></g>
+  <text x="102" y="16">HEAD</text><text x="2" y="70">ARM</text><text x="132" y="110">HAND</text><text x="102" y="160">LEG</text>
+</svg>`;
+
+const RENDER = {
+  choice(ex, card){
+    const isEn = !!ex.audio && ex.word === ex.audio;
+    card.innerHTML = head(ex) + `
+      <div class="word">${ex.emoji ? `<span class="emo" aria-hidden="true">${ex.emoji}</span>` : ''}<span class="w ${isEn ? 'en' : ''} ${ex.long ? 'long' : ''}">${esc(ex.word)}</span>${isEn ? spkBtn(ex.audio) : ''}</div>
+      ${optionList(shuffle(ex.options), ex.long ? '' : 'grid2')}`;
+    single(ex, card);
+    if (isEn) autoplay(ex.audio, false);
+  },
+  listen(ex, card){
+    const opts = ex.num ? ex.options.slice().sort((a, b) => a - b) : shuffle(ex.options);
+    card.innerHTML = head(ex) + listenBox(ex.audio) + optionList(opts, 'grid2' + (ex.num ? ' num' : ''));
+    single(ex, card, v => play(ex.say ? ex.say[v] : v));
+    autoplay(ex.audio);
+  },
+  pics(ex, card){
+    card.innerHTML = head(ex) + listenBox(ex.audio) + picList(shuffle(ex.options));
+    single(ex, card);
+    autoplay(ex.audio);
+  },
+  coach(ex, card){
+    card.innerHTML = head(ex) + listenBox(ex.audio) + picList(shuffle(ex.options));
+    single(ex, card);
+    autoplay(ex.audio);
+  },
+  body(ex, card){
+    card.innerHTML = head(ex) + listenBox(ex.audio) + `<div class="bodywrap">${BODY}</div><div class="hint">Toque na parte do corpo que você ouviu</div>`;
+    let sel = null;
+    const parts = [...card.querySelectorAll('.bp')];
+    const choose = p => { if (S.locked) return; parts.forEach(x => x.classList.toggle('sel', x === p)); sel = p.dataset.v; SFX.tap(); ctx.refresh(); };
+    parts.forEach(p => { p.onclick = () => choose(p); p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(p); } }; });
+    ctx = {canCheck:() => sel != null, check:() => sel === ex.answer, pick:() => sel,
+           mark:() => parts.forEach(p => { p.classList.remove('sel'); if (p.dataset.v === ex.answer) p.classList.add('right'); else if (p.dataset.v === sel) p.classList.add('wrong'); })};
+    wireSpk(card);
+    autoplay(ex.audio);
+  },
+  fill(ex, card){
+    const [a, b] = ex.sentence.split('___');
+    card.innerHTML = head(ex) + `
+      <div class="sentence">${esc(a)}<span class="blank empty" id="blank">____</span>${esc(b)}</div>
+      ${ex.pt ? `<div class="pt">${esc(ex.pt)}</div>` : ''}
+      <div class="chips">${shuffle(ex.options).map(o => `<button class="chip" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    let sel = null;
+    const blank = $('#blank');
+    card.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+      card.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c ? 'true' : 'false'));
+      sel = c.dataset.v; blank.textContent = sel; blank.classList.remove('empty'); SFX.tap(); ctx.refresh();
+    });
+    ctx = {canCheck:() => sel != null, check:() => sel === ex.answer, pick:() => sel};
+    wireSpk(card);
+  },
+  build(ex, card){
+    const words = ex.answer.split(' ');
+    const bank = shuffle(words.concat(ex.extra || [])).map((w, k) => ({w, k}));
+    card.innerHTML = head(ex) + `
+      <div class="pt">Traduza:<b>${esc(ex.pt)}</b></div>
+      <div class="answerline" id="line" aria-label="Sua frase"></div>
+      <div class="chips" id="bank">${bank.map(t => `<button class="chip" data-k="${t.k}">${esc(t.w)}</button>`).join('')}</div>`;
+    const picked = [];
+    const line = $('#line');
+    const draw = () => {
+      line.innerHTML = picked.map(k => `<button class="chip" data-r="${k}">${esc(bank[k].w)}</button>`).join('');
+      card.querySelectorAll('#bank .chip').forEach(c => c.classList.toggle('used', picked.includes(+c.dataset.k)));
+      line.querySelectorAll('.chip').forEach(c => c.onclick = () => { if (S.locked) return; picked.splice(picked.indexOf(+c.dataset.r), 1); SFX.tap(); draw(); ctx.refresh(); });
+    };
+    card.querySelectorAll('#bank .chip').forEach(c => c.onclick = () => { const k = +c.dataset.k; if (!picked.includes(k)) { picked.push(k); SFX.tap(); draw(); ctx.refresh(); } });
+    ctx = {canCheck:() => picked.length > 0, check:() => norm(picked.map(k => bank[k].w).join(' ')) === norm(ex.answer),
+           pick:() => picked.map(k => bank[k].w).join(' ')};
+    wireSpk(card);
+  },
+  order(ex, card){
+    const steps = ex.steps.map((s, k) => ({...s, k}));
+    const bank = shuffle(steps);
+    card.innerHTML = head(ex) + `
+      <div class="slots" id="slots">${steps.map(() => '<div class="slot"></div>').join('')}</div>
+      <div class="stepbank" id="sbank">${bank.map(s => `<button class="chip" data-k="${s.k}">${esc(s.audio)}</button>`).join('')}</div>`;
+    const picked = [];
+    const slots = [...card.querySelectorAll('.slot')];
+    const draw = () => {
+      slots.forEach((sl, n) => { const k = picked[n]; sl.innerHTML = k == null ? '' : `<button class="chip" data-r="${k}">${esc(steps[k].audio)}</button>`; });
+      card.querySelectorAll('#sbank .chip').forEach(c => c.classList.toggle('used', picked.includes(+c.dataset.k)));
+      card.querySelectorAll('#slots .chip').forEach(c => c.onclick = () => { if (S.locked) return; picked.splice(picked.indexOf(+c.dataset.r), 1); SFX.tap(); draw(); ctx.refresh(); });
+    };
+    card.querySelectorAll('#sbank .chip').forEach(c => c.onclick = () => {
+      const k = +c.dataset.k; if (picked.includes(k)) return;
+      picked.push(k); play(steps[k].audio); draw(); ctx.refresh();
+    });
+    ctx = {canCheck:() => picked.length === steps.length, check:() => picked.every((k, n) => k === n),
+           pick:() => picked.map(k => steps[k].audio).join(' '),
+           mark:() => slots.forEach((sl, n) => sl.classList.add(picked[n] === n ? 'right' : 'wrong'))};
+  },
+  dialog(ex, card){
+    const me = ex.speaker === 'coach' ? 'Você é o coach. Responda:' : 'Você é o aluno. Responda:';
+    card.innerHTML = head(ex) + `<div class="chat">${ex.lines.map(bubble).join('')}</div>
+      <div class="hint">${me}</div>${optionList(shuffle(ex.options))}`;
+    single(ex, card);
+    setTimeout(() => { if (S && !S.locked) play(ex.lines[0].audio); }, 350);
+  },
+  read(ex, card){
+    const sheet = `<div class="sheetcard"><div class="bh">WORKOUT CARD · MONDAY</div><table>${ex.card.map(r => `<tr><td>${esc(r.t)}</td><td>${esc(r.v)}</td></tr>`).join('')}</table></div>`;
+    card.innerHTML = head(ex) + `<div class="scroll">${spkBtn(ex.audio, 'sm')}${esc(ex.text)}</div>${sheet}
+      <p class="q">${esc(ex.question)}</p>${optionList(shuffle(ex.options), 'grid2')}`;
+    single(ex, card);
+  },
+  type(ex, card){
+    card.innerHTML = head(ex) + listenBox(ex.audio) + `
+      <input class="typein" id="typein" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Escreva aqui em inglês" aria-label="Sua resposta">
+      <div class="hint">${ex.words} palavras · pode ouvir quantas vezes quiser</div>`;
+    const inp = $('#typein');
+    inp.addEventListener('input', () => ctx.refresh());
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && ctx.canCheck()) { e.preventDefault(); finish(ctx.check()); } });
+    ctx = {canCheck:() => inp.value.trim().length > 1, check:() => [ex.answer].concat(ex.accept || []).some(a => norm(a) === norm(inp.value)), pick:() => inp.value};
+    wireSpk(card);
+    autoplay(ex.audio);
+  },
+  match(ex, card){
+    const en = shuffle(ex.pairs.map(p => p[0])), pt = shuffle(ex.pairs.map(p => p[1]));
+    card.innerHTML = head(ex) + `<div class="match">
+      <div class="col">${en.map(w => `<button class="mbtn en" data-en="${esc(w)}" aria-pressed="false">${esc(w)}</button>`).join('')}</div>
+      <div class="col">${pt.map(w => `<button class="mbtn" data-pt="${esc(w)}" aria-pressed="false">${esc(w)}</button>`).join('')}</div></div>
+      <div class="hint" id="mhint">${ex.pairs.length} pares · toque em inglês para ouvir · 1 erro permitido</div>`;
+    let a = null, b = null, done = 0, miss = 0;
+    const map = Object.fromEntries(ex.pairs);
+    ctx = {canCheck:() => false, check:() => miss <= 1, pick:() => ''};
+    const tryPair = () => {
+      if (!a || !b) return;
+      const ea = a, eb = b; a = b = null;
+      if (map[ea.dataset.en] === eb.dataset.pt) {
+        [ea, eb].forEach(x => { x.classList.add('done'); x.disabled = true; x.setAttribute('aria-pressed','false'); });
+        SFX.pair(); done++;
+        if (done === ex.pairs.length) setTimeout(() => finish(miss <= 1, {miss}), 350);
+      } else {
+        miss++; SFX.bad();
+        [ea, eb].forEach(x => { x.setAttribute('aria-pressed','false'); x.classList.add('shake'); setTimeout(() => x.classList.remove('shake'), 400); });
+        $('#mhint').textContent = miss <= 1 ? 'Ops! 1 de 1 erro permitido' : `${miss} erros`;
+      }
+    };
+    card.querySelectorAll('.mbtn').forEach(btn => btn.onclick = () => {
+      if (btn.classList.contains('done') || S.locked) return;
+      if (btn.dataset.en) { play(btn.dataset.en); a && a.setAttribute('aria-pressed','false'); a = btn; }
+      else { SFX.tap(); b && b.setAttribute('aria-pressed','false'); b = btn; }
+      btn.setAttribute('aria-pressed','true'); tryPair();
+    });
+  }
+};
+
+function bubble(l){
+  return `<div class="bub"><div class="av" aria-hidden="true">${l.av || '🙂'}</div><div class="tx"><span class="who">${esc(l.who)}</span>${esc(l.text)}</div>${spkBtn(l.audio, 'sm')}</div>`;
+}
+
+/* Texto da resposta certa (feedback e revisão) */
+function answerOf(e){
+  switch (e.type) {
+    case 'match':  return e.pairs.map(p => p[0] + ' = ' + p[1]).join(' · ');
+    case 'fill':   return e.sentence.replace('___', e.answer);
+    case 'build': case 'type': return e.audio || e.answer;
+    case 'order':  return e.steps.map(s => s.audio).join(' ');
+    case 'listen': return e.say ? e.say[e.answer] + ' = ' + e.answer : e.answer;
+    case 'body':   return e.answer + ' = ' + ({Head:'cabeça', Arm:'braço', Hand:'mão', Leg:'perna'}[e.answer] || '');
+    case 'pics':   return e.answer;
+    case 'coach':  return e.audio;
+    case 'choice': return e.word + ' = ' + e.answer;
+    default:       return e.answer;
+  }
+}
+/* Áudio de reforço depois de responder */
+function sayOf(e){
+  switch (e.type) {
+    case 'match': case 'read': case 'order': return null;
+    case 'listen': return e.say ? e.say[e.answer] : e.answer;
+    case 'pics': case 'body': return e.answer;
+    case 'choice': return e.word === e.audio ? null : e.audio;
+    default:       return e.audio;
+  }
+}
+
+/* ============================================================
+   Resultado de cada exercício
+   ============================================================ */
+function finish(ok, info = {}){
+  if (S.locked) return; S.locked = true;
+  stopTimer();
+  const ex = EXERCISES[S.i];
+  let pts = 0;
+  if (ok) {
+    S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak); S.correct++;
+    pts = 100 + Math.min((S.streak - 1) * 20, 100);
+    if (S.mode === 'desafiador') pts = Math.round(pts * CONFIG.MULT_DESAFIADOR);
+    S.score += pts; SFX.ok();
+  } else { S.streak = 0; SFX.bad(); }
+  S.results[S.i] = {ok, pick: info.timeout ? '(tempo esgotado)' : (ctx?.pick?.() || ''), miss: info.miss};
+
+  const card = $('#card');
+  card.classList.add('revealed');
+  card.querySelectorAll('.opt, .chip, .mbtn, .typein').forEach(b => b.disabled = true);
+  if (ex.answer && ex.options) card.querySelectorAll('.opt').forEach(b => {
+    if (b.dataset.v === ex.answer) b.classList.add('right');
+    else if (b.getAttribute('aria-pressed') === 'true') b.classList.add('wrong');
+  });
+  if (ex.type === 'fill') { const bl = $('#blank'); bl.textContent = ex.answer; bl.classList.remove('empty'); }
+  if (ctx && ctx.mark) ctx.mark();
+  const led = $('#leds')?.children[S.i]; if (led) led.className = ok ? 'ok' : 'no';
+
+  const say = sayOf(ex);
+  if (say) setTimeout(() => play(say), ok ? 380 : 650);
+
+  animateScore();
+  const st = $('#streakTxt'); if (st) { st.textContent = S.streak; $('#streakBox').classList.toggle('hot', S.streak >= 3); }
+  const title = info.timeout ? 'TEMPO ESGOTADO' : ok ? pick(['GREAT JOB!','STRONG!','NICE REP!','BEAST MODE!','WELL DONE!','NO PAIN, NO GAIN!'])
+                   : (ex.type === 'match' ? 'QUASE LÁ!' : 'QUASE!');
+  const showAns = !ok && ex.type !== 'match';
+  showSheet(ok, `
+    <h3>${title}${ok ? `<span class="pts">+${pts} PTS${S.streak >= 2 ? ' · ×' + S.streak : ''}</span>` : ''}</h3>
+    ${showAns ? `<div class="ans"><div><span class="lbl">Resposta certa</span>${esc(answerOf(ex))}</div>${say ? spkBtn(say, 'sm') : ''}</div>` : ''}
+    ${ok && say && ['build','fill','dialog','type','coach'].includes(ex.type) ? `<div class="ans">${esc(say)} ${spkBtn(say, 'sm')}</div>` : ''}
+    ${ex.type === 'match' && !ok ? (info.timeout ? `<div class="ans"><div><span class="lbl">Resposta certa</span>${esc(answerOf(ex))}</div></div>` : `<div class="ans">Você errou ${info.miss} pares. O limite é 1.</div>`) : ''}
+    <p class="tip">${ex.tip || ''}</p>
+    <button class="btn light" id="nextb">${S.i + 1 === EXERCISES.length ? 'Ver resultado' : 'Próximo set'} ${ICON.dumbbell}</button>`);
+  $('#nextb').focus({preventScroll:true});
+  $('#nextb').onclick = next;
+}
+
+function next(){
+  hideSheet(); stopAudio();
+  const prev = EXERCISES[S.i];
+  S.i++; S.locked = false;
+  if (S.i >= EXERCISES.length) return renderEnd();
+  const nx = EXERCISES[S.i];
+  if (nx.level !== prev.level) {
+    const bonus = CONFIG.BONUS_NIVEL[nx.level] || 0;
+    S.score += bonus;
+    showLevel(nx.level, bonus, () => renderGame());
+  } else renderGame();
+}
+
+function animateScore(){
+  const from = S.shown, to = S.score, t0 = performance.now();
+  const step = t => {
+    const p = Math.min(1, (t - t0) / 600);
+    S.shown = from + (to - from) * (1 - Math.pow(1 - p, 3));
+    const a = $('#scoreTxt'), b = $('#sideScore');
+    if (a) a.textContent = fmt(S.shown); if (b) b.textContent = fmt(S.shown);
+    if (p < 1) requestAnimationFrame(step); else S.shown = to;
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------- Cronômetro (modo Desafiador) ---------- */
+function startTimer(ex){
+  stopTimer();
+  if (S.mode !== 'desafiador') return;
+  const total = timeFor(ex) * 1000, t0 = Date.now();
+  let lastSec = -1;
+  timerId = setInterval(() => {
+    const left = Math.max(0, total - (Date.now() - t0));
+    const sec = Math.ceil(left / 1000);
+    const el = $('#clock'), tx = $('#clockTxt');
+    if (tx) tx.textContent = '0:' + String(sec).padStart(2, '0');
+    if (el) el.classList.toggle('low', left <= 5000);
+    if (sec !== lastSec && sec <= 5 && sec > 0) SFX.tick();
+    lastSec = sec;
+    if (left <= 0) { stopTimer(); finish(false, {timeout:true, miss:'-'}); }
+  }, 200);
+}
+function stopTimer(){ if (timerId) { clearInterval(timerId); timerId = null; } }
+
+/* ---------- Painel de feedback ---------- */
+let sheetEl = null;
+function showSheet(ok, html){
+  hideSheet();
+  sheetEl = document.createElement('div');
+  sheetEl.className = 'sheet ' + (ok ? 'good' : 'bad');
+  sheetEl.setAttribute('role', 'alert');
+  sheetEl.innerHTML = `<div class="in">${html}</div>`;
+  document.body.appendChild(sheetEl);
+  wireSpk(sheetEl);
+  requestAnimationFrame(() => requestAnimationFrame(() => sheetEl && sheetEl.classList.add('show')));
+}
+function hideSheet(){ if (sheetEl) { sheetEl.remove(); sheetEl = null; } }
+
+/* ---------- Tela de nível ---------- */
+function showLevel(n, bonus, cb){
+  const o = document.createElement('div');
+  o.className = 'over';
+  o.innerHTML = `<div class="panel box">
+    ${ECG}
+    <span class="ribbon">${n === 1 ? '3, 2, 1… go!' : 'Level up!'}</span>
+    <div class="lv">LEVEL ${n}</div>
+    <h2>${esc(LEVELS[n].name)}</h2>
+    <p>${esc(LEVELS[n].pt)} · ${esc(LEVELS[n].topic)}</p>
+    <p>${EXERCISES.filter(e => e.level === n).length} sets neste nível${isHard() ? ' · cronômetro ligado' : ''}</p>
+    ${bonus ? `<div class="bonus"><span class="plate">+${bonus}</span>PTS DE BÔNUS</div>` : ''}
+    <button class="btn" id="lvgo">${ICON.dumbbell} ${n === 1 ? 'Let’s go' : 'Continuar'}</button></div>`;
+  document.body.appendChild(o);
+  n > 1 ? SFX.level() : SFX.tap();
+  $('#lvgo', o).onclick = () => { o.remove(); cb(); };
+  $('#lvgo', o).focus({preventScroll:true});
+}
+
+function confirmLeave(){
+  const o = document.createElement('div');
+  o.className = 'over';
+  o.innerHTML = `<div class="panel box"><h2>Sair do treino?</h2><p>Você perde o progresso desta partida.</p>
+    <button class="btn" id="stay">${ICON.dumbbell} Continuar treinando</button>
+    <button class="btn ghost" id="leave">Sair para o início</button></div>`;
+  document.body.appendChild(o);
+  $('#stay', o).onclick = () => o.remove();
+  $('#leave', o).onclick = () => { o.remove(); renderHome(); };
+}
+
+/* ============================================================
+   FIM
+   ============================================================ */
+function renderEnd(){
+  stopTimer(); ctx = null;
+  const won = S.correct >= CONFIG.MIN_ACERTOS;
+  const prevBest = store.get('best-' + S.mode, 0);
+  const record = S.score > prevBest;
+  if (record) store.set('best-' + S.mode, S.score);
+  const code = won ? 'OMEGA-' + (S.mode === 'desafiador' ? 'D' : '') + Math.random().toString(36).slice(2, 6).toUpperCase() + String(new Date().getDate()).padStart(2, '0') : '';
+  const until = new Date(Date.now() + CONFIG.VALIDADE_DIAS * 864e5).toLocaleDateString('pt-BR');
+  const missed = EXERCISES.map((e, k) => ({e, r:S.results[k]})).filter(x => x.r && !x.r.ok);
+  S.voucher = code;
+  won ? SFX.win() : SFX.level();
+
+  app.innerHTML = `
+  <main class="end">
+    <header class="brand"><div class="mw">MISTER WIZ</div><h1 style="font-size:clamp(46px,13vw,64px)">CHALLENGE</h1><span class="ribbon">${esc(CONFIG.PARCEIRO)} · ${modeName(S.mode)}</span></header>
+    <section class="panel score">
+      <div class="orn">${won ? 'Workout complete' : 'Fim do treino'}</div>
+      <div class="big">${fmt(S.score)}</div>
+      <div class="lab">PONTOS${record ? ' · NOVO RECORDE!' : ''}</div>
+      <div class="stats">
+        <div><b>${S.correct}/20</b><span>Acertos</span></div>
+        <div><b>×${S.bestStreak}</b><span>Streak</span></div>
+        <div><b>${Math.max(1, Math.round((Date.now() - S.started) / 60000))} min</b><span>Tempo</span></div>
+      </div>
+    </section>
+
+    ${won ? `
+    <section class="pass" aria-label="Voucher do prêmio">
+      <div class="ph"><img src="${CONFIG.LOGO}" alt=""><b>${esc(CONFIG.PARCEIRO.toUpperCase())}</b><span>PASSE DE ACESSO</span></div>
+      <div class="pb">
+        <div class="vt">VOUCHER · MISTER WIZ CHALLENGE</div>
+        <div class="vp">${esc(CONFIG.PREMIO.toUpperCase())}</div>
+        <div class="vs">${esc(CONFIG.PREMIO_SUB)}${S.name ? ' · <b>' + esc(S.name) + '</b>' : ''}</div>
+        <div class="code">${code}</div>
+        <div class="vf">Mostre esta tela na Mister Wiz Escola de Líderes ou mande o print no WhatsApp. Válido até ${until}. Uso único.</div>
+      </div>
+      <div class="bars" aria-hidden="true"></div>
+    </section>
+    <div class="field"><label for="wa">WhatsApp para guardar seu prêmio (opcional)</label><input id="wa" inputmode="tel" autocomplete="tel" placeholder="(33) 9 9999-9999"></div>
+    <button class="btn light" id="savewa">${ICON.trophy} Guardar meu prêmio</button>`
+    : `<section class="panel missed"><div class="orn">Faltou pouco</div><p style="text-align:center;margin:8px 0 0">Você precisava de <b>${CONFIG.MIN_ACERTOS}</b> acertos e fez <b>${S.correct}</b>. Tente de novo, você já conhece as palavras!</p></section>`}
+
+    ${missed.length ? `<section class="panel missed"><h3 class="orn">Para revisar</h3><ul>${missed.map(x => `<li><b>${esc(answerOf(x.e))}</b>${x.e.pt ? ' · ' + esc(x.e.pt) : ''}</li>`).join('')}</ul></section>` : ''}
+    <div class="sent" id="sent"></div>
+    <button class="btn" id="again">${ICON.dumbbell} Treinar de novo</button>
+    <a class="btn ghost" href="https://www.instagram.com/misterwizcaratinga/" target="_blank" rel="noopener">Quer falar inglês de verdade? Conheça a Mister Wiz</a>
+    <a class="btn ghost" href="https://www.instagram.com/${CONFIG.INSTAGRAM}/" target="_blank" rel="noopener">Siga a ${esc(CONFIG.PARCEIRO)}: @${esc(CONFIG.INSTAGRAM)}</a>
+  </main>`;
+  $('#again').onclick = () => { renderHome(); };
+  if (won) $('#savewa').onclick = () => {
+    const wa = $('#wa').value.replace(/\D/g, '');
+    if (wa.length < 10) { $('#sent').textContent = 'Digite o WhatsApp com DDD.'; return; }
+    send({whatsapp: wa}).then(r => { $('#sent').textContent = r ? 'Prêmio registrado! A Mister Wiz vai falar com você.' : 'Seu código está salvo nesta tela. Mostre na Mister Wiz.'; });
+    $('#savewa').disabled = true;
+  };
+  send({});
+  window.scrollTo({top:0});
+}
+
+/* ---------- Envio para o n8n ---------- */
+function webhookURL(){
+  if (CONFIG.WEBHOOK) return CONFIG.WEBHOOK;
+  // Quando o n8n serve o jogo em /webhook/omega-challenge, o resultado vai para /webhook/omega-challenge-resultado
+  if (/\/webhook(-test)?\//.test(location.pathname)) return location.origin + location.pathname.replace(/\/+$/, '') + '-resultado';
+  return '';
+}
+async function send(extra){
+  const url = webhookURL();
+  if (!url) return false;
+  const data = Object.assign({
+    id: S.id, nome: S.name, whatsapp: '', modo: S.mode, pontos: S.score, acertos: S.correct, total: EXERCISES.length,
+    ganhou: S.correct >= CONFIG.MIN_ACERTOS ? 'sim' : 'nao', voucher: S.voucher || '', maior_sequencia: S.bestStreak,
+    duracao_seg: Math.round((Date.now() - S.started) / 1000), erros: EXERCISES.map((e, k) => S.results[k] && !S.results[k].ok ? k + 1 : null).filter(Boolean).join(','),
+    origem: CONFIG.ORIGEM, data: new Date().toISOString()
+  }, extra);
+  try {
+    await fetch(url, {method:'POST', body:new URLSearchParams(Object.entries(data).map(([k, v]) => [k, String(v)])), keepalive:true});
+    return true;
+  } catch(e){ return false; }
+}
+
+/* ---------- Teclado (computador) ---------- */
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input')) return;
+  if (e.key === 'Enter' && e.target.matches('button:not(.opt):not(.chip), a, .bp')) return;
+  if (document.querySelector('.over')) { if (e.key === 'Enter') document.querySelector('.over .btn')?.click(); return; }
+  if (sheetEl && e.key === 'Enter') { e.preventDefault(); $('#nextb')?.click(); return; }
+  if (!S || !ctx || S.locked) return;
+  if (e.key === 'Enter' && ctx.canCheck()) { e.preventDefault(); finish(ctx.check()); return; }
+  const n = parseInt(e.key, 10);
+  if (n >= 1) { const o = document.querySelectorAll('#card .opt')[n - 1]; if (o && !o.disabled) o.click(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

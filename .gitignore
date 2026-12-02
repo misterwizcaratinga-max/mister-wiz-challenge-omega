@@ -1,0 +1,14 @@
+# cache de MP3 do build (as mesmas vozes já estão em publicar/audio)
+/audio/
+
+# jogos de referência (Rocco e Strong Box) baixados do Drive
+/referencia/
+
+# Python / sistema / editor
+__pycache__/
+*.pyc
+.venv/
+Thumbs.db
+desktop.ini
+.DS_Store
+.claude/
